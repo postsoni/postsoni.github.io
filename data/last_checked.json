@@ -2,51 +2,51 @@
   "ELRS 本体": {
     "id": "tag:github.com,2008:Repository/151064439/4.1.0",
     "title": "ExpressLRS 4.1.0",
-    "checked_at": "2026-12-03T03:13:26.415222+00:00"
+    "checked_at": "2026-12-04T04:51:20.083994+00:00"
   },
   "ELRS Configurator": {
     "id": "tag:github.com,2008:Repository/332467095/v1.8.5",
     "title": "ExpressLRS Configurator 1.8.5",
-    "checked_at": "2026-12-03T03:13:26.678594+00:00"
+    "checked_at": "2026-12-04T04:51:20.396622+00:00"
   },
   "ELRS Backpack": {
     "id": "tag:github.com,2008:Repository/413766256/1.5.9",
     "title": "ExpressLRS Backpack V1.5.9",
-    "checked_at": "2026-12-03T03:13:27.033158+00:00"
+    "checked_at": "2026-12-04T04:51:20.882191+00:00"
   },
   "Rotorflight Firmware": {
     "id": "tag:github.com,2008:Repository/323129639/release/4.6.0",
     "title": "Rotorflight Release 4.6.0",
-    "checked_at": "2026-12-03T03:13:27.305358+00:00"
+    "checked_at": "2026-12-04T04:51:21.178841+00:00"
   },
   "Rotorflight Configurator": {
     "id": "tag:github.com,2008:Repository/323129693/release/2.3.0",
     "title": "Rotorflight Configurator Release 2.3.0",
-    "checked_at": "2026-12-03T03:13:27.677100+00:00"
+    "checked_at": "2026-12-04T04:51:21.447833+00:00"
   },
   "Rotorflight Lua Scripts (EdgeTX)": {
     "id": "tag:github.com,2008:Repository/411990273/release/2.3.0.1",
     "title": "Rotorflight Lua Scripts - Release 2.3.0.1",
-    "checked_at": "2026-12-03T03:13:27.931201+00:00"
+    "checked_at": "2026-12-04T04:51:21.690339+00:00"
   },
   "Rotorflight Blackbox": {
     "id": "tag:github.com,2008:Repository/323129763/release/2.3.0",
     "title": "Rotorflight Blackbox Release 2.3.0",
-    "checked_at": "2026-12-03T03:13:28.254433+00:00"
+    "checked_at": "2026-12-04T04:51:21.952816+00:00"
   },
   "Rotorflight Ethos Suite": {
     "id": "tag:github.com,2008:Repository/876239251/release/2.3.0",
     "title": "Rotorflight Lua Ethos Suite - Release 2.3.0",
-    "checked_at": "2026-12-03T03:13:28.630910+00:00"
+    "checked_at": "2026-12-04T04:51:22.277567+00:00"
   },
   "EdgeTX 本体": {
     "id": "tag:github.com,2008:Repository/364871330/nightly",
     "title": "Nightly Build",
-    "checked_at": "2026-12-03T03:13:29.606212+00:00"
+    "checked_at": "2026-12-04T04:51:25.051350+00:00"
   },
   "EdgeTX SDカード": {
     "id": "tag:github.com,2008:Repository/371100585/latest",
     "title": "Latest",
-    "checked_at": "2026-12-03T03:13:30.269575+00:00"
+    "checked_at": "2026-12-04T04:51:26.450151+00:00"
   }
 }
