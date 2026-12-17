@@ -1,52 +1,52 @@
 {
   "ELRS 本体": {
-    "id": "tag:github.com,2008:Repository/151064439/4.1.0",
-    "title": "ExpressLRS 4.1.0",
-    "checked_at": "2026-12-16T14:56:43.748859+00:00"
+    "id": "tag:github.com,2008:Repository/151064439/4.2.0-RC1",
+    "title": "ExpressLRS 4.2.0-RC1",
+    "checked_at": "2026-12-17T10:38:15.036034+00:00"
   },
   "ELRS Configurator": {
     "id": "tag:github.com,2008:Repository/332467095/v1.8.5",
     "title": "ExpressLRS Configurator 1.8.5",
-    "checked_at": "2026-12-16T14:56:48.073413+00:00"
+    "checked_at": "2026-12-17T10:38:15.433467+00:00"
   },
   "ELRS Backpack": {
     "id": "tag:github.com,2008:Repository/413766256/1.5.9",
     "title": "ExpressLRS Backpack V1.5.9",
-    "checked_at": "2026-12-16T14:56:53.854752+00:00"
+    "checked_at": "2026-12-17T10:38:16.045020+00:00"
   },
   "Rotorflight Firmware": {
     "id": "tag:github.com,2008:Repository/323129639/release/4.6.0",
     "title": "Rotorflight Release 4.6.0",
-    "checked_at": "2026-12-16T14:56:57.820555+00:00"
+    "checked_at": "2026-12-17T10:38:16.392327+00:00"
   },
   "Rotorflight Configurator": {
     "id": "tag:github.com,2008:Repository/323129693/release/2.3.0",
     "title": "Rotorflight Configurator Release 2.3.0",
-    "checked_at": "2026-12-16T14:57:02.288567+00:00"
+    "checked_at": "2026-12-17T10:38:16.721085+00:00"
   },
   "Rotorflight Lua Scripts (EdgeTX)": {
     "id": "tag:github.com,2008:Repository/411990273/release/2.3.0.1",
     "title": "Rotorflight Lua Scripts - Release 2.3.0.1",
-    "checked_at": "2026-12-16T14:57:06.418661+00:00"
+    "checked_at": "2026-12-17T10:38:17.040144+00:00"
   },
   "Rotorflight Blackbox": {
     "id": "tag:github.com,2008:Repository/323129763/release/2.3.0",
     "title": "Rotorflight Blackbox Release 2.3.0",
-    "checked_at": "2026-12-16T14:57:11.965243+00:00"
+    "checked_at": "2026-12-17T10:38:17.329088+00:00"
   },
   "Rotorflight Ethos Suite": {
     "id": "tag:github.com,2008:Repository/876239251/release/2.3.0",
     "title": "Rotorflight Lua Ethos Suite - Release 2.3.0",
-    "checked_at": "2026-12-16T14:57:18.630489+00:00"
+    "checked_at": "2026-12-17T10:38:17.652975+00:00"
   },
   "EdgeTX 本体": {
     "id": "tag:github.com,2008:Repository/364871330/nightly",
     "title": "Nightly Build",
-    "checked_at": "2026-12-16T14:57:23.800407+00:00"
+    "checked_at": "2026-12-17T10:38:18.963247+00:00"
   },
   "EdgeTX SDカード": {
     "id": "tag:github.com,2008:Repository/371100585/latest",
     "title": "Latest",
-    "checked_at": "2026-12-16T14:57:28.473307+00:00"
+    "checked_at": "2026-12-17T10:38:19.597527+00:00"
   }
 }
