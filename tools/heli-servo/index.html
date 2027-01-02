@@ -119,6 +119,8 @@ dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;margin:14px 
 @media(max-width:760px){#tail .two{grid-template-columns:minmax(0,1fr)}}
 .t3{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 12px;padding-block:12px;border-bottom:1px solid var(--line)}
 .t3 i{font-style:normal;font-size:42px;line-height:1.1;font-weight:900}.t3 b{display:block;font-size:18px;font-weight:900;line-height:1.4}.t3 p{font-size:15px}.t3 .bar{margin-block:6px}
+#how{border-bottom:1px solid var(--line)}#how summary{padding-block:10px;text-decoration:underline;text-underline-offset:3px}#how h3{font-size:16px;font-weight:900;margin-top:12px}#how h3:first-of-type{margin-top:0}#how p{font-size:15px;margin-top:2px}#how>div{padding:0 0 14px}
+#teeth{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}#teeth label{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}#teeth input{width:84px;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);text-align:end;font-size:17px;font-weight:700}
 #tadv{margin-top:14px;padding:14px 16px;background:var(--soft);border-radius:8px}#tadv p{margin-top:4px}
 </style>
 <section id="tail">
@@ -212,6 +214,13 @@ function tail(v,t){
 /* ---------- 入力 ---------- */
 const field=([id,n,s,u,a,b,st])=>`<div class="f"><div><label for="${id}">${n}</label>${s?`<small>${s}</small>`:''}</div><div class="in"><input id="${id}" type="number" inputmode="decimal" min="${a}" max="${b}" step="any"><span>${u}</span></div><div class="er" id="e_${id}" hidden></div></div>`;
 $('main').innerHTML=MAIN.map(field).join('');$('sub').innerHTML=SUB.map(field).join('');$('tmain').innerHTML=TMAIN.map(field).join('');$('tsub').innerHTML=TSUB.map(field).join('');
+$('qr').closest('.f').insertAdjacentHTML('afterend',`<details id="how"><summary>テールの回転比の調べ方</summary><div>
+<h3>歯数から計算する</h3><p>「前側の歯数 ÷ テール側の歯数」です。2つ入れると、上の欄に自動で入ります。</p>
+<div id="teeth"><label>前側 <input id="za" type="number" inputmode="numeric" min="1" max="400" step="1" aria-describedby="zr"></label><span>÷</span><label>テール側 <input id="zb" type="number" inputmode="numeric" min="1" max="400" step="1" aria-describedby="zr"></label></div><p id="zr" role="status"></p>
+<p>ベルトの機体：前側のプーリーと、テールのプーリーの歯数。<br>シャフト（トルクチューブ）の機体：オートローテーションギアと、テール側のギアの歯数。</p>
+<h3>Rotorflightで見る</h3><p>設定ソフトの「Motors（モーター）」タブを開き、「Tail Rotor Gear Ratio」の2つの数字を見ます。左がテール側、右が前側の歯数です。上の「前側」と「テール側」に入れれば計算できます。</p>
+<h3>説明書で見る</h3><p>「テールギア比」「Tail Ratio」の数字です。「10.18 : 1 : 4.72」のように3つ並んでいたら、最後の4.72がテールです。</p>
+<p class="note">テールを専用のモーターで回す機体は、この計算の対象外です。</p></div></details>`);
 const raw=()=>Object.fromEntries(FLD.map(f=>[f[0],$(f[0]).value]));
 function put(o){for(const f of FLD)$(f[0]).value=o[f[0]]??''}
 function read(){
@@ -278,8 +287,18 @@ function list(sel){
   p.value=sel??'';if(p.selectedIndex<0)p.value='';$('del').hidden=!p.value.startsWith('m:');
 }
 document.querySelector('main').addEventListener('input',e=>{if(FLD.some(f=>f[0]==e.target.id)){if($('pre').value.startsWith('p:')){$('pre').value='';}draw();keep()}});
+let byTeeth=false;
+const setR=(x,on)=>{byTeeth=on;$('qr').value=x;$('qr').dispatchEvent(new Event('input',{bubbles:true}))};
+const teeth=()=>{
+  const a=$('za'),b=$('zb'),x=+a.value,y=+b.value,z=$('zr');z.style.color='';
+  if(!a.value||!b.value){z.textContent='';if(byTeeth)setR('',false);return}
+  const r=x/y;
+  if(!(x>=1&&y>=1)||r<2||r>8){z.style.color='var(--red)';z.textContent=r>0&&1/r>=2&&1/r<=8?'前側とテール側が逆かもしれません。入れ替えてみてください。':'2〜8倍にならないので、歯数を確かめてください。';if(byTeeth)setR('',false);return}
+  z.textContent=`${x} ÷ ${y} = 約${r.toFixed(2)}倍。上の欄に入れました。`;setR(+r.toFixed(2),true);
+};
+$('teeth').addEventListener('input',teeth);
 $('clr').onclick=()=>{for(const f of SUB)$(f[0]).value='';if($('pre').value.startsWith('p:')){$('pre').value=''}draw();keep()};
-$('pre').onchange=()=>{const k=$('pre').value,n=k.slice(2);put(k?k[0]=='m'?mine[n]:PRE[n]:{});$('name').value=k[0]=='m'?n:'';$('del').hidden=k[0]!='m';draw();keep()};
+$('pre').onchange=()=>{byTeeth=false;$('za').value=$('zb').value=$('zr').textContent='';const k=$('pre').value,n=k.slice(2);put(k?k[0]=='m'?mine[n]:PRE[n]:{});$('name').value=k[0]=='m'?n:'';$('del').hidden=k[0]!='m';draw();keep()};
 $('lv').onclick=e=>{const b=e.target.closest('button');if(b){lv=+b.dataset.i;draw();keep();$('lv').children[lv].focus()}};
 $('mv').onclick=e=>{const b=e.target.closest('button');if(b){mv=+b.dataset.i;draw();keep();$('mv').children[mv].focus()}};
 const say=t=>$('msg').textContent=t;
