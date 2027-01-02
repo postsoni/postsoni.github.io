@@ -405,7 +405,7 @@
     
     <!-- リソースのプリロード -->
     <link rel="preload" href="style.css?v=1.8.6" as="style">
-    <link rel="preload" href="app.js?v=2.2.7" as="script">
+    <link rel="preload" href="app.js?v=2.2.8" as="script">
     <link rel="preload" href="postsoni-icon.png" as="image">
     <link rel="preload" href="rc-plane-header.jpg" as="image">
     
@@ -509,6 +509,7 @@
                     <a href="#" class="nav-item" data-tab="profile">👤 プロフィール</a>
                     <a href="#" class="nav-item" data-tab="sns">📱 SNS</a>
                     <a href="#" class="nav-item" data-tab="activity">📰 ブログアクセス</a>
+                    <a href="#" class="nav-item" data-tab="tools">🛠️ 工房ツール</a>
                     <a href="#" class="nav-item" data-tab="blackbox-log">📊 ブラックボックス解析ログ</a>
                     <a href="#" class="nav-item" data-tab="edgetx-manual">📖 EdgeTXマニュアル</a>
                     <a href="#" class="nav-item" data-tab="rotorflight-manual">📖 Rotorflightマニュアル</a>
@@ -1715,6 +1716,33 @@
                             </a>
                         </p>
                     </div>
+                </div>
+            </section>
+
+            <!-- 工房ツールセクション -->
+            <section id="tools" class="content-section tab-content">
+                <div class="section-header">
+                    <h2 class="section-title">🛠️ 工房ツール</h2>
+                </div>
+
+                <div class="ai-games-intro scroll-animate fade-in">
+                    <div class="ai-games-intro-icon">🧰</div>
+                    <div class="ai-games-intro-content">
+                        <h3 data-i18n="toolsSection.introTitle">ラジコンに役立つ、小さな道具箱</h3>
+                        <p data-i18n="toolsSection.introDesc">ぽすとそにとAIの助手が一緒に作っている、ブラウザで動く無料のツールです。入力した内容は、どこにも送信されません。</p>
+                    </div>
+                </div>
+
+                <div class="ai-games-grid">
+                    <!-- ヘリ用サーボチェッカー -->
+                    <a href="tools/heli-servo/" class="ai-game-card scroll-animate fade-in">
+                        <div class="game-icon">🚁</div>
+                        <div class="game-content">
+                            <h4 data-i18n="toolsSection.tool1Title">ヘリ用サーボチェッカー（試作版）</h4>
+                            <p data-i18n="toolsSection.tool1Desc">そのサーボで、フリップやチクタクに堪えられる？5つの数字で目安を判定！</p>
+                        </div>
+                        <div class="game-play-btn" data-i18n="toolsSection.openBtn">使ってみる →</div>
+                    </a>
                 </div>
             </section>
 
@@ -5894,12 +5922,12 @@
     <!-- フッター -->
     <footer class="site-footer">
         <div class="footer-content">
-            <p class="footer-copyright">© 2026 Postsoni. 一部コンテンツはAI支援により生成されています. All Rights Reserved.</p>
+            <p class="footer-copyright">© 2027 Postsoni. 一部コンテンツはAI支援により生成されています. All Rights Reserved.</p>
             <p class="footer-note">出典: ぽすとそに工房 オリジナルコンテンツ</p>
         </div>
     </footer>
 
     <!-- バージョン管理：サイト更新時は v=1.1.1, v=1.1.2 と変更してください -->
-    <script src="app.js?v=2.2.7"></script>
+    <script src="app.js?v=2.2.8"></script>
 </body>
 </html>

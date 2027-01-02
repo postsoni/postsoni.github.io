@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ヘリ用サーボチェッカー（試作版） | ぽすとそに工房</title>
+<meta name="description" content="RCヘリのスワッシュサーボが、フリップ、チクタク、±フルピッチに堪えられるかを目安で判定する無料の計算ツール。重さ、ブレード長、回転数、最大ピッチ、サーボのトルクと速さの5つを入れるだけ。">
+<link rel="canonical" href="https://postsoni.github.io/tools/heli-servo/">
+<meta property="og:title" content="ヘリ用サーボチェッカー（試作版） | ぽすとそに工房">
+<meta property="og:description" content="そのサーボで、フリップやチクタクに堪えられる？5つの数字で目安を判定！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://postsoni.github.io/tools/heli-servo/">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a24);--ink:light-dark(#10202b,#f1f6f9);--sub:light-dark(#4c5b66,#a9bac6);--line:light-dark(#c9d3da,#34495a);--soft:light-dark(#eaf5fc,#132a3a);--sky:light-dark(#1b86cf,#0f4a75);--red:light-dark(#c42a17,#ff7d69);--onred:light-dark(#fff,#2a0d08);--amber:light-dark(#96590a,#f3b65b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:22px;line-height:1.3;font-weight:900}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{max-width:1120px;margin:auto;padding:0 max(16px,4vw)}
+.note{font-size:14px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#site{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:0 max(16px,4vw);background:var(--bg);font-size:14px}#site a{color:var(--ink);font-weight:700;line-height:44px}#site span{color:var(--sub)}
+#top{background:var(--sky);color:#fff;overflow:hidden}
+#top .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;padding-block:20px}
+h1,#word{word-break:keep-all;overflow-wrap:anywhere}h1{font-size:clamp(26px,4.4vw,44px);line-height:1.1;font-weight:900}
+#scene{display:block;width:100%;height:auto;max-height:340px}
+#ans{display:flex;align-items:center;gap:14px;margin-top:14px}
+#mark{font-size:88px;line-height:1;font-weight:900}
+#word{font-size:clamp(20px,2.6vw,28px);line-height:1.3;font-weight:900}
+#top p{margin-top:8px}
+@media(max-width:620px){#top .w{grid-template-columns:minmax(0,1fr);gap:4px;padding-block:14px}#scene{max-height:190px}#mark{font-size:68px}#ans{margin-top:8px}}
+</style>
+<nav id="site"><a href="/#tools">← ぽすとそに工房へ戻る</a><span>試作版 2027年1月2日</span></nav>
+<header id="top"><div class="w">
+  <div>
+    <h1>ヘリ用<wbr>サーボチェッカー</h1>
+    <div id="ans" aria-live="polite"><span id="mark"></span><span id="word"></span></div>
+    <p id="why"></p>
+  </div>
+  <svg id="scene" viewBox="0 0 420 300" role="img" aria-label="選んだ技で動くヘリの図">
+    <g fill="#fff" opacity=".22"><path d="M10 250q8-34 42-28 14-34 52-20 34-10 42 24 30 0 30 24z"/><path d="M276 76q6-22 28-18 12-22 38-10 26-6 30 16 20 0 22 12z"/></g>
+    <g id="heli">
+      <g id="arrow"><path id="ashaft" stroke="#ffe14d" stroke-width="9" stroke-linecap="round"/><path id="ahead" fill="#ffe14d"/></g>
+      <rect x="-118" y="-45" width="236" height="5" rx="2.5" fill="#fff"/>
+      <rect x="-4" y="-46" width="8" height="26" fill="#d7e4ec"/><rect x="-11" y="-50" width="22" height="10" rx="3" fill="#10202b"/><rect x="-16" y="-30" width="32" height="5" rx="2" fill="#10202b"/>
+      <path d="M8-10 126-4v7L8 12z" fill="#10202b"/><path d="M116-30l16-4-4 40-14-2z" fill="#c42a17"/><circle cx="128" cy="1" r="17" fill="#fff" opacity=".4"/><circle cx="128" cy="1" r="3" fill="#10202b"/>
+      <path d="M-78 10C-76-12-48-22-10-22H22Q34-20 30-2 24 18-8 21H-58Q-76 20-78 10z" fill="#fff"/>
+      <path d="M-78 10C-77-6-60-15-38-19L-32 2Q-52 8-78 10z" fill="#10202b"/><path d="M-77 13Q-40 10 28 2 22 18-8 21H-58Q-74 20-77 13z" fill="#c42a17"/>
+      <path d="M-44 21l-6 15M8 21l6 15M-64 36H28q8 0 10-5" fill="none" stroke="#10202b" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </svg>
+</div></header>
+
+<style>
+#lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-block:18px}
+#lv button{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;text-align:start;padding:12px 14px;border-width:2px}
+#lv button[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+#lv i{grid-row:span 2;align-self:start;font-style:normal;font-size:38px;line-height:1;font-weight:900}
+#lv b{font-size:18px;font-weight:900}#lv span{font-size:14px;color:var(--sub);line-height:1.35}
+.bar{grid-column:1/-1;height:12px;margin-top:8px;border-radius:6px;background:var(--line);overflow:hidden}.bar u{display:block;height:100%;background:light-dark(#1b86cf,#5cb8f2)}
+[data-j="△"]{color:var(--amber)}[data-j="✕"]{color:var(--red)}.bar u[data-j="△"]{background:var(--amber)}.bar u[data-j="✕"]{background:var(--red)}
+@media(max-width:620px){#lv{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-block:12px}#lv button{display:block;padding:8px;text-align:center}#lv i{display:block;font-size:32px}#lv b{display:block;font-size:16px}#lv span{font-size:13px;display:block}}
+</style>
+<main class="w">
+<div id="lv" role="group" aria-label="飛ばし方の強さ"></div>
+
+<style>
+#grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;padding-block:10px 28px}
+@media(max-width:760px){#grid{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:4px 12px;align-items:center;padding-block:8px;border-bottom:1px solid var(--line)}
+.f small{display:block;font-size:13px;color:var(--sub);line-height:1.4}
+.f label{font-weight:700}
+.in{display:flex;align-items:center;gap:6px;white-space:nowrap}.in input,.in select{width:100%;flex:1;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);text-align:end;font-size:17px;font-weight:700}
+.in span{font-size:13px;width:52px;color:var(--sub)}
+input[aria-invalid=true]{border:2px solid var(--red)}
+.er{grid-column:1/-1;color:var(--red);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-block:10px}
+#name{flex:1 1 150px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+#pre{flex:1 1 210px;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);width:100%}
+summary{cursor:pointer;font-weight:700;padding-block:12px}
+.seg{display:flex;margin-block:10px}.seg button{flex:1;border-radius:0;margin-inline-start:-1px;padding:0 6px}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.sv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding-block:8px}.sv b{font-size:18px}.sv .bar{margin-top:2px;height:18px;border-radius:4px}
+dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;margin:14px 0 0}dt,dd{margin:0;padding-block:9px;border-top:1px solid var(--line)}dd{font-weight:900;font-size:18px;text-align:end}
+#copy{background:var(--red);border-color:var(--red);color:var(--onred);font-weight:700}
+</style>
+<div id="grid">
+<section>
+  <h2>機体とサーボ</h2>
+  <div class="row"><select id="pre" aria-label="機体を選ぶ"></select></div>
+  <div id="main"></div>
+  <details id="adv"><summary>くわしい設定（分かる人だけ）</summary><div id="sub"></div><p class="note">空欄のところは自動の値（うすい文字）を使います。分からなければ空欄のままがおすすめです。</p><div class="row"><button id="clr">くわしい設定を全部空欄に戻す</button></div></details><p class="note" id="chg"></p>
+  <div class="row"><input id="name" maxlength="30" placeholder="機体の名前" aria-label="保存する機体の名前"><button id="save">この機体を保存</button><button id="del" hidden>削除</button></div>
+  <p class="note" id="msg" role="status">保存した機体は、このブラウザの中だけに残ります。</p>
+</section>
+<section>
+  <h2>サーボ1個ずつの負担</h2>
+  <div class="seg" id="mv" role="group" aria-label="動かす向き"></div>
+  <div id="bars"></div>
+  <dl id="facts"></dl>
+  <div class="row"><button id="copy">結果をコピー</button></div>
+</section>
+</div>
+</main>
+
+<style>
+#about{background:var(--soft)}#about .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;padding-block:28px}
+@media(max-width:760px){#about .w{grid-template-columns:minmax(0,1fr)}}
+#about p{margin-top:8px}#about ul{margin:8px 0 0;padding-inline-start:1.2em}#about li{margin-block:4px}
+#jd{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:4px 14px;margin-top:10px;align-items:baseline}#jd b{font-size:22px;font-weight:900}
+</style>
+<footer id="about"><div class="w">
+<section><h2>判定の見方</h2>
+  <div id="jd"><b>◎</b><span>力40％、速さ55％まで</span><span>余裕あり</span><b>○</b><span>力70％、速さ75％まで</span><span>安心して飛ばせる</span><b data-j="△">△</b><span>力80％、速さ90％まで</span><span>できるが、動きが鈍りやすい</span><b data-j="✕">✕</b><span>それより上</span><span>足りない。サーボの見直しを</span></div>
+  <p>サーボは力を出すほど遅くなります。カタログのトルクは多くが「動けなくなる限界」の値なので、100％までは使わせません。厳しめと全力は、空気の流れが乱れる分として3割増しにしています。速さは、チクタクの切り返しでピッチを最大の7割まで、±フルピッチでは全部使うとして計算しています。力と速さのうち、悪いほうが判定になります。</p>
+</section>
+<section><h2>これは目安です</h2>
+  <ul><li>Forza450とRS7 Ultraの飛行ログをもとにしました。RS7 Ultraは、連続チクタクが続けられた実績と合っています。ほかの機体では、まだ答え合わせをしていません。見本のRS7 Ultraの重さは、おおよその値です。</li>
+  <li>サーボの力はログに残らないので、計算で出した値です。空気の力がかかる位置は仮の値で、市販の450〜700クラスのサーボの組み合わせで、無理のない結果になるよう決めました。</li>
+  <li>リンクやダンパーの摩擦、ガタ、墜落の衝撃は入っていません。</li>
+  <li>120°スワッシュ専用です。テールのサーボは見ていません。</li>
+  <li>サーボが○でも、バッテリーやモーターが先に苦しくなることがあります。特に±フルピッチは、電源の負担が一番大きい技です。別に確かめてください。</li></ul>
+  <p>使ってみた感想や「体感と違う」という声が、判定を良くする一番の手がかりです。<a href="/contact.html" style="color:inherit;font-weight:700">お問い合わせ</a>から教えてください。</p><p class="note">© 2027 ぽすとそに工房</p>
+</section>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),rad=x=>x*Math.PI/180;
+/* 入力欄：id, 名前, 補足, 単位, 下限, 上限, 刻み */
+const MAIN=[['g','重さ','バッテリー込み','g',50,9000,1],['L','ブレードの長さ','1枚の呼び寸法','mm',120,820,1],['rpm','回転数','技をするモードで','rpm',800,6000,10],['p','最大ピッチ','上下の片側','度',4,18,.5],['tq','サーボのトルク','使う電圧とパルス幅での値','kgf·cm',.2,80,.1],['sp','サーボの速さ','60度動く時間','秒',.02,.4,.001]];
+const SUB=[['tv','縦チクタクの片道','端から端まで','秒',.15,3,.01,.55],['ts','横チクタクの片道','端から端まで','秒',.1,3,.01,.27],['tf','±フルピッチの片道','＋最大から−最大まで','秒',.1,3,.01,.3],['cy','チクタクのサイクリック','技で実際に使う角度（設定の上限ではなく）','度',3,15,.5,9],['n','ブレードの枚数','2〜4枚','枚',2,4,1,2],['c','ブレードの幅','','mm',8,90,.1],['m','ブレード1枚の重さ','','g',1,400,.1],['kc','上下のリンク比','翼1度でサーボが動く角度','度',.5,5,.01],['ke','前後のリンク比','翼1度でサーボが動く角度','度',.5,8,.01]];
+const ALL=[...MAIN,...SUB];
+const PRE={'Forza450（ぽすとそに機）':{g:915,L:325,rpm:3240,p:13,tq:3.7,sp:.055},'RS7 Ultra（ぽすとそに機）':{g:5400,L:700,rpm:2235,p:13,tq:27,sp:.07,c:60,m:195,kc:1.86,ke:3.72},'500クラスの例':{g:1900,L:470,rpm:2700,p:13,tq:9,sp:.07},'700クラスの例':{g:5100,L:700,rpm:2100,p:13,tq:23,sp:.08}};
+const LV=[{n:'優しめ',d:'ゆっくりのフリップ・ロール',s:'ゆっくりの技',f:.6,y:5/9,k:1},{n:'普通',d:'しっかり入れるフリップ・ロール',s:'しっかりフリップ',f:.8,y:7/9,k:1},{n:'厳しめ',d:'縦・横の連続チクタク',s:'チクタク',f:1,y:1,k:1.3},{n:'全力',d:'±フルピッチの上下の切り返し',s:'±フルピッチ',f:1,y:1/3,k:1.3}];
+const MV=['上下だけ','縦（前後）','横（左右）'],SN=['前後を受け持つ1個','左右の1個','左右のもう1個'];
+let lv=2,mv=1,mine={},last=null;
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));return true}catch{return null}};
+const mid=L=>Math.min(1,Math.max(0,(L-325)/375));
+const auto=L=>({c:+(.0773*L+6.9).toFixed(1),m:+(22*Math.pow(L/325,2.77)).toFixed(1),
+  // リンク比：Forza450(325mm)とRS7 Ultra(700mm)のログの間を直線でつなぐ
+  kc:+(1.53+.33*mid(L)).toFixed(2),ke:+(2.57+1.15*mid(L)).toFixed(2)});
+
+/* ---------- 計算 ---------- */
+// servo: サーボ3個の必要トルク(kgf·cm)。mv 0=上下 1=前後 2=左右
+function servo(v,l,mv){
+  const R=(v.L*1.1+8)/1000,c=v.c/1000,A=Math.PI*R*R,o=v.rpm*2*Math.PI/60,sol=v.n*c/(Math.PI*R),th=rad(v.p*l.f);
+  const CT=Math.min(sol*2.85*th/3,.15*sol),T=CT*1.225*A*(o*R)**2;      // 推力(N)。失速で頭打ち
+  const K=v.m/1000*c*c/12*o*o;                                          // 遠心力で0度へ戻る力
+  const air=T*.07*c;                                                     // 空気の力×位置のずれ（幅の7%）
+  const up=(v.n*K*Math.sin(th)*Math.cos(th)+air)/(3*v.kc);
+  const cyc=mv?air/th*rad(v.cy*l.y)*(v.n==2?1:.5)*2/(3*v.ke):0;
+  const sh=mv==1?[1,.5,.5]:mv==2?[0,.866,.866]:[0,0,0];
+  return sh.map(x=>(up+cyc*x)*l.k/.0980665);
+}
+// 空中で出せる力（機体の重さの何倍か）。吹き下ろし込みの控えめな値
+function lift(v){
+  const R=(v.L*1.1+8)/1000,A=Math.PI*R*R,o=v.rpm*2*Math.PI/60,sol=v.n*v.c/1000/(Math.PI*R),k=sol*2.85,b=k*.5;
+  const x=(-b+Math.sqrt(b*b+8*k*rad(v.p)/3))/4;
+  return Math.min(2*x*x,.15*sol)*1.225*A*(o*R)**2/(v.g/1000*9.81);
+}
+const J=u=>u<=.4?'◎':u<=.7?'○':u<=.8?'△':'✕',JS=r=>r<=.55?'◎':r<=.75?'○':r<=.9?'△':'✕',worse=(a,b)=>'◎○△✕'.indexOf(a)>'◎○△✕'.indexOf(b)?a:b;
+function calc(v){
+  const r=LV.map(l=>{const need=Math.max(...servo(v,l,1),...servo(v,l,2)),u=need/v.tq;return{need,u,j:J(u)}});
+  // 速さ：角度は最大の7割、動きの山は平均のπ/2倍。山はピッチ0付近で負担が軽いので、カタログの速さと比べる
+  const sw=(a,k,tm)=>2*a*(v.p*v.kc+v.cy*v.ke*k)/tm*Math.PI/2/(60/v.sp),sv=sw(.7,1,v.tv),ss=sw(.7,.866,v.ts),sf=sw(1,1/3,v.tf);
+  [[r[2],Math.max(sv,ss)],[r[3],sf]].forEach(([h,q])=>{h.s=q;h.sj=JS(q);h.slow='◎○△✕'.indexOf(h.sj)>'◎○△✕'.indexOf(h.j);h.j=worse(h.j,h.sj)});
+  return{v,r,sv,ss,sf,G:lift(v),rec:Math.max(...r.map(x=>x.need))/.7};
+}
+
+/* ---------- 入力 ---------- */
+const field=([id,n,s,u,a,b,st])=>`<div class="f"><div><label for="${id}">${n}</label>${s?`<small>${s}</small>`:''}</div><div class="in"><input id="${id}" type="number" inputmode="decimal" min="${a}" max="${b}" step="any"><span>${u}</span></div><div class="er" id="e_${id}" hidden></div></div>`;
+$('main').innerHTML=MAIN.map(field).join('');$('sub').innerHTML=SUB.map(field).join('');
+const raw=()=>Object.fromEntries(ALL.map(f=>[f[0],$(f[0]).value]));
+function put(o){for(const f of ALL)$(f[0]).value=o[f[0]]??''}
+function read(){
+  const v={};let ok=true;
+  for(const f of ALL){
+    const[id,,,,a,b]=f,e=$(id),er=$('e_'+id);let x=e.value.trim()===''?NaN:+e.value;
+    const opt=SUB.includes(f),empty=e.value.trim()===''&&!e.validity.badInput;
+    if(opt&&empty)x=f[7]??auto(v.L||325)[id];
+    const bad=!(x>=a&&x<=b)||(id=='n'&&x%1!==0)||(opt&&empty?false:e.validity.badInput);
+    const show=bad&&!(opt&&empty);
+    e.setAttribute('aria-invalid',show);er.hidden=!show;er.textContent=show?`${a}〜${b}の${id=='n'?'整数':'数字'}を入れてください`:'';
+    if(show)ok=false;v[id]=x;
+  }
+  for(const f of SUB)$(f[0]).placeholder=f[7]??auto(v.L||325)[f[0]];
+  const ch=SUB.filter(f=>$(f[0]).value.trim()!=='').map(f=>f[1]);$('chg').textContent=ch.length?'くわしい設定で変えているところ：'+ch.join('、'):'';$('clr').disabled=!ch.length;
+  return ok?v:null;
+}
+
+/* ---------- 表示 ---------- */
+const pc=u=>Math.round(u*100)+'％',WORD={'◎':'に余裕で使えます','○':'に安心して使えます','△':'は、動きが鈍りやすいです','✕':'には、サーボが足りません'};
+function draw(){
+  const v=read(),o=v&&calc(v);last=o;
+  $('lv').innerHTML=LV.map((l,i)=>{const r=o&&o.r[i];return`<button data-i="${i}" aria-pressed="${i==lv}"><i data-j="${r?r.j:''}">${r?r.j:'−'}</i><b>${l.n}</b><span>${['ゆっくり技','フリップ・ロール','チクタク','±フルピッチ'][i]}<br>${r?'力 約'+pc(r.u)+(r.s?'<br>速さ 約'+pc(r.s):''):'入力待ち'}</span><div class="bar"><u data-j="${r?J(r.u):''}" style="width:${r?Math.min(100,r.u*100):0}%"></u></div></button>`}).join('');
+  $('mv').innerHTML=MV.map((m,i)=>`<button data-i="${i}" aria-pressed="${i==mv}">${m}</button>`).join('');
+  if(!o){$('mark').textContent='−';$('word').textContent='数字を確かめてください';$('why').textContent='赤い枠のところを直すと、判定が出ます。';$('bars').innerHTML=$('facts').innerHTML='';return}
+  const r=o.r[lv],l=LV[lv];
+  $('mark').textContent=r.j;$('word').innerHTML=l.s+WORD[r.j].replace(/^(に|は、|には、)/,'$1<wbr>');
+  $('why').textContent=r.slow?`力は約${pc(r.u)}ですが、先に苦しくなるのは速さです（約${pc(r.s)}）。`:`${l.d}。一番きついサーボで、力の約${pc(r.u)}${r.s?`、速さの約${pc(r.s)}`:''}を使います。`;
+  const S=servo(v,l,mv);
+  $('bars').innerHTML=S.map((x,i)=>{const u=x/v.tq;return`<div class="sv"><span>${SN[i]}</span><b>約${x.toFixed(x<10?2:1)} kgf·cm</b><div class="bar"><u data-j="${J(u)}" style="width:${Math.min(100,u*100)}%"></u></div></div>`}).join('');
+  const F=[['4つとも○にできるトルク',`約${o.rec.toFixed(1)} kgf·cm以上`],[`速さ：縦チクタク（片道${v.tv}秒）`,`${JS(o.sv)} 約${pc(o.sv)}`],[`速さ：横チクタク（片道${v.ts}秒）`,`${JS(o.ss)} 約${pc(o.ss)}`],[`速さ：±フルピッチ（片道${v.tf}秒）`,`${JS(o.sf)} 約${pc(o.sf)}`],['ローターが出せる力',`重さの約${o.G.toFixed(1)}倍`]];
+  $('facts').innerHTML=F.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')+(o.G<2.8?`<dt style="grid-column:1/-1" data-j="△">約2.8倍より小さいので、90度振るチクタクでは、サーボより先に高度が落ちそうです。回転数か最大ピッチを見直してください。</dt>`:'');
+}
+const keep=()=>store('hsc_now',{x:raw(),lv,mv,sel:$('pre').value});
+function list(sel){
+  const p=$('pre');p.textContent='';
+  const add=(g,ks,t)=>{if(!ks.length)return;const o=document.createElement('optgroup');o.label=g;for(const k of ks){const e=document.createElement('option');e.value=t+k;e.textContent=k;o.append(e)}p.append(o)};
+  add('保存した機体',Object.keys(mine),'m:');add('見本',Object.keys(PRE),'p:');
+  const e=document.createElement('option');e.value='';e.textContent='自分で入力';p.append(e);
+  p.value=sel??'';if(p.selectedIndex<0)p.value='';$('del').hidden=!p.value.startsWith('m:');
+}
+$('grid').addEventListener('input',e=>{if(ALL.some(f=>f[0]==e.target.id)){if($('pre').value.startsWith('p:')){$('pre').value='';}draw();keep()}});
+$('clr').onclick=()=>{for(const f of SUB)$(f[0]).value='';if($('pre').value.startsWith('p:')){$('pre').value=''}draw();keep()};
+$('pre').onchange=()=>{const k=$('pre').value,n=k.slice(2);if(k)put(k[0]=='m'?mine[n]:PRE[n]);$('name').value=k[0]=='m'?n:'';$('del').hidden=k[0]!='m';draw();keep()};
+$('lv').onclick=e=>{const b=e.target.closest('button');if(b){lv=+b.dataset.i;draw();keep();$('lv').children[lv].focus()}};
+$('mv').onclick=e=>{const b=e.target.closest('button');if(b){mv=+b.dataset.i;draw();keep();$('mv').children[mv].focus()}};
+const say=t=>$('msg').textContent=t;
+$('save').onclick=()=>{const n=$('name').value.trim();if(!n){say('機体の名前を入れてください。');$('name').focus();return}if(!last){say('赤い枠のところを直してから保存してください。');return}
+  const had=Object.hasOwn(mine,n);mine={...mine,[n]:raw()};if(store('hsc_mine',mine)){list('m:'+n);say(`「${n}」を${had?'上書き':'保存'}しました。`)}else say('このブラウザでは保存できませんでした。');keep()};
+$('del').onclick=()=>{const n=$('pre').value.slice(2);delete mine[n];store('hsc_mine',mine);list('');$('name').value='';say(`「${n}」を削除しました。入力はそのまま残っています。`);keep()};
+$('copy').onclick=async()=>{if(!last)return;const{v,r,rec}=last,t=`ヘリ用サーボチェッカー（目安）\n${$('name').value.trim()?'機体：'+$('name').value.trim()+'\n':''}重さ${v.g}g／ブレード${v.L}mm／${v.rpm}rpm／最大ピッチ${v.p}度\nサーボ：${v.tq}kgf·cm、${v.sp}秒/60度\n${LV.map((l,i)=>`${l.n}：${r[i].j} 力 約${pc(r[i].u)}${r[i].s?'／速さ 約'+pc(r[i].s):''}`).join('\n')}\n4つとも○の目安：約${rec.toFixed(1)}kgf·cm以上\nぽすとそに工房`;
+  try{await navigator.clipboard.writeText(t);$('copy').textContent='コピーしました'}catch{$('copy').textContent='コピーできませんでした'}setTimeout(()=>$('copy').textContent='結果をコピー',1800)};
+
+/* ---------- 動く図 ---------- */
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+function pose(a,col,y){ // a:機体の傾き 度, col:-1〜1
+  $('heli').setAttribute('transform',`translate(210 ${158+y}) rotate(${a})`);
+  const h=-48-col*62,s=Math.sign(col)||1;$('arrow').setAttribute('opacity',Math.min(1,Math.abs(col)*3));
+  $('ashaft').setAttribute('d',`M0-44V${h}`);$('ahead').setAttribute('d',`M-13 ${h}H13L0 ${h-18*s}z`);
+}
+let ph=0,t0=0;
+function tick(t){
+  const dt=Math.min(.05,(t-t0)/1000);t0=t;const tm=last?last.v.tv:.55;
+  if(lv==2){ph+=dt*Math.PI/tm;const s=Math.sin(ph);pose(90+45*s,-s,-12*Math.cos(2*ph)*.5)}
+  else if(lv==3){ph+=dt*Math.PI/(last?last.v.tf:.3)*.6;const s=Math.sin(ph);pose(0,s,-26*Math.sin(ph-.9))}
+  else{ph+=dt*(lv?3.6:1.9);const a=ph*180/Math.PI;pose(a,Math.cos(ph)*(lv?.85:.6),0)}
+  if(!still.matches)requestAnimationFrame(tick);
+}
+still.addEventListener('change',()=>still.matches||requestAnimationFrame(tick));
+
+/* ---------- はじめ ---------- */
+const m0=store('hsc_mine');if(m0&&typeof m0=='object')mine=m0;
+const s0=store('hsc_now');
+put(s0?.x||Object.values(PRE)[0]);if(s0){lv=[0,1,2,3].includes(s0.lv)?s0.lv:2;mv=[0,1,2].includes(s0.mv)?s0.mv:1}
+list(s0?s0.sel:'p:'+Object.keys(PRE)[0]);if($('pre').value[0]=='m')$('name').value=$('pre').value.slice(2);
+draw();pose(45,1,0);if(!still.matches)requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

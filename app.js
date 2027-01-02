@@ -377,7 +377,8 @@ function initSiteSearch() {
     if (!searchInput || !searchBtn || !searchResults) return;
     const searchableContent = [
         { tab: 'top', title: 'TOP', keywords: ['ぽすとそに', '工房'] },
-        { tab: 'faq', title: 'よくある質問', keywords: ['FAQ', '質問'] }
+        { tab: 'faq', title: 'よくある質問', keywords: ['FAQ', '質問'] },
+        { tab: 'tools', title: '工房ツール', keywords: ['ツール', 'ヘリ用サーボチェッカー', 'サーボ', 'トルク', 'チクタク', '計算', 'servo'] }
     ];
     function performSearch() {
         const query = searchInput.value.trim().toLowerCase();
@@ -397,6 +398,16 @@ function initSiteSearch() {
         }
     }
     searchBtn.addEventListener('click', performSearch);
+
+    // 検索結果を押したら、そのタブを開く
+    searchResults.addEventListener('click', event => {
+        const item = event.target.closest('.search-result-item');
+        if (!item) return;
+        const navItem = document.querySelector(`.nav-item[data-tab="${item.dataset.tab}"]`);
+        if (!navItem) return;
+        searchResults.style.display = 'none';
+        navItem.click();
+    });
 }
 
 // ===== 完全な翻訳データ =====
@@ -408,7 +419,7 @@ const translations = {
         nav: {
             top: 'TOP', news: '最新の活動報告', gallery: '活動ギャラリー',
             roadmap: '初めての方へ', profile: 'プロフィール', sns: 'SNS',
-            activity: 'ブログアクセス', 'blackbox-log': 'ブラックボックス解析ログ', 'edgetx-manual': 'EdgeTXマニュアル', 'rotorflight-manual': 'Rotorflightマニュアル', 'rc-library': 'RC機器マニュアルPDF集', 'ai-games': 'AIラジコンゲーム', 'local-llm': 'ローカルLLMのAI開発', goods: 'グッズ', support: 'RC支援・サポート',
+            activity: 'ブログアクセス', tools: '工房ツール', 'blackbox-log': 'ブラックボックス解析ログ', 'edgetx-manual': 'EdgeTXマニュアル', 'rotorflight-manual': 'Rotorflightマニュアル', 'rc-library': 'RC機器マニュアルPDF集', 'ai-games': 'AIラジコンゲーム', 'local-llm': 'ローカルLLMのAI開発', goods: 'グッズ', support: 'RC支援・サポート',
             testimonials: 'サポートを受けた方の声', faq: 'よくある質問', partners: '提携サイト', contact: 'お問い合わせ'
         },
         sidebar: {
@@ -1104,6 +1115,14 @@ const translations = {
             feedbackContact: '✉️ お問い合わせ',
             feedbackTwitter: '🐦 X（Twitter）'
         },
+        toolsSection: {
+            title: '工房ツール',
+            introTitle: 'ラジコンに役立つ、小さな道具箱',
+            introDesc: 'ぽすとそにとAIの助手が一緒に作っている、ブラウザで動く無料のツールです。入力した内容は、どこにも送信されません。',
+            tool1Title: 'ヘリ用サーボチェッカー（試作版）',
+            tool1Desc: 'そのサーボで、フリップやチクタクに堪えられる？5つの数字で目安を判定！',
+            openBtn: '使ってみる →'
+        },
         aiGamesSection: {
             title: 'AIラジコンゲーム開発',
             introTitle: 'Claude AI とともに作ったラジコン普及ゲーム',
@@ -1478,7 +1497,7 @@ const translations = {
         nav: {
             top: 'TOP', news: 'Latest Updates', gallery: 'Gallery',
             roadmap: 'For Beginners', profile: 'Profile', sns: 'SNS',
-            activity: 'Blog', 'blackbox-log': 'Blackbox Analysis Log', 'edgetx-manual': 'EdgeTX Manual', 'rotorflight-manual': 'Rotorflight Manual', 'rc-library': 'RC Equipment PDF Manuals', 'ai-games': 'AI RC Games', 'local-llm': 'Local LLM AI Development', goods: 'Goods', support: 'Support',
+            activity: 'Blog', tools: 'Workshop Tools', 'blackbox-log': 'Blackbox Analysis Log', 'edgetx-manual': 'EdgeTX Manual', 'rotorflight-manual': 'Rotorflight Manual', 'rc-library': 'RC Equipment PDF Manuals', 'ai-games': 'AI RC Games', 'local-llm': 'Local LLM AI Development', goods: 'Goods', support: 'Support',
             testimonials: 'Testimonials', faq: 'FAQ', partners: 'Partners', contact: 'Contact'
         },
         sidebar: {
@@ -2176,6 +2195,14 @@ const translations = {
             feedbackContact: '✉️ Contact',
             feedbackTwitter: '🐦 X (Twitter)'
         },
+        toolsSection: {
+            title: 'Workshop Tools',
+            introTitle: 'A small toolbox for RC hobbyists',
+            introDesc: 'Free browser-based tools made by Postsoni together with an AI assistant. Nothing you enter is sent anywhere.',
+            tool1Title: 'Helicopter Servo Checker (Prototype)',
+            tool1Desc: 'Can your servos handle flips and tic-tocs? Enter five numbers for a rough guide! (Japanese only)',
+            openBtn: 'OPEN →'
+        },
         aiGamesSection: {
             title: 'AI RC Game Development',
             introTitle: 'RC Promotion Games Created with Claude AI',
@@ -2550,7 +2577,7 @@ const translations = {
         nav: {
             top: '首页', news: '最新活动', gallery: '画廊',
             roadmap: '新手指南', profile: '简介', sns: '社交媒体',
-            activity: '博客', 'blackbox-log': '黑匣子解析日志', 'edgetx-manual': 'EdgeTX手册', 'rotorflight-manual': 'Rotorflight手册', 'rc-library': 'RC设备手册PDF集', 'ai-games': 'AI遥控游戏', 'local-llm': '本地LLM的AI开发', goods: '商品', support: '支援',
+            activity: '博客', tools: '工坊工具', 'blackbox-log': '黑匣子解析日志', 'edgetx-manual': 'EdgeTX手册', 'rotorflight-manual': 'Rotorflight手册', 'rc-library': 'RC设备手册PDF集', 'ai-games': 'AI遥控游戏', 'local-llm': '本地LLM的AI开发', goods: '商品', support: '支援',
             testimonials: '评价', faq: '常见问题', partners: '合作网站', contact: '联系我们'
         },
         sidebar: {
@@ -3247,6 +3274,14 @@ const translations = {
             feedbackDesc: '如果发现内容错误或有"希望也做这个设备的总结"等请求，请随时联系我们。',
             feedbackContact: '✉️ 咨询',
             feedbackTwitter: '🐦 X（Twitter）'
+        },
+        toolsSection: {
+            title: '工坊工具',
+            introTitle: '遥控模型实用小工具箱',
+            introDesc: 'Postsoni与AI助手一起制作的免费浏览器工具。您输入的内容不会发送到任何地方。',
+            tool1Title: '直升机舵机检测工具（试用版）',
+            tool1Desc: '您的舵机能承受翻转和Tic-Toc吗？输入5个数字即可获得参考判断！（仅日语）',
+            openBtn: '打开 →'
         },
         aiGamesSection: {
             title: 'AI遥控游戏开发',
@@ -4001,6 +4036,15 @@ function setLanguage(lang) {
     if (goodsTitle) goodsTitle.textContent = '🛍️ ' + trans.goodsSection.title;
     
     // AIラジコンゲームセクション
+    const toolsTitle = document.querySelector('#tools .section-title');
+    if (toolsTitle && trans.toolsSection) {
+        toolsTitle.textContent = '🛠️ ' + trans.toolsSection.title;
+        document.querySelectorAll('#tools [data-i18n^="toolsSection."]').forEach(el => {
+            const text = trans.toolsSection[el.dataset.i18n.split('.')[1]];
+            if (text) el.textContent = text;
+        });
+    }
+
     const aiGamesTitle = document.querySelector('#ai-games .section-title');
     if (aiGamesTitle) aiGamesTitle.textContent = '🎮 ' + (trans.aiGamesSection ? trans.aiGamesSection.title : 'AIラジコンゲーム開発');
     
@@ -5060,6 +5104,7 @@ function showLastVisitedIndicator(sectionId) {
         'sns': 'SNS',
         'blog-access': 'ブログ',
         'ai-games': 'AIゲーム',
+        'tools': '工房ツール',
         'goods': 'グッズ',
         'contact': 'お問い合わせ'
     };
