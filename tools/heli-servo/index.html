@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ヘリ用サーボチェッカー（試作版） | ぽすとそに工房</title>
-<meta name="description" content="RCヘリのスワッシュサーボが、フリップ、チクタク、±フルピッチに堪えられるかを目安で判定する無料の計算ツール。重さ、ブレード長、回転数、最大ピッチ、サーボのトルクと速さの5つを入れるだけ。">
+<meta name="description" content="RCヘリのスワッシュサーボが、フリップ、チクタク、±フルピッチに堪えられるかを目安で判定する無料の計算ツール。重さ、ブレード長、回転数、最大ピッチ、サーボのトルクと速さの5つを入れるだけ。テールサーボの目安も分かります。">
 <link rel="canonical" href="https://postsoni.github.io/tools/heli-servo/">
 <meta property="og:title" content="ヘリ用サーボチェッカー（試作版） | ぽすとそに工房">
 <meta property="og:description" content="そのサーボで、フリップやチクタクに堪えられる？5つの数字で目安を判定！">
@@ -41,12 +41,13 @@ h1,#word{word-break:keep-all;overflow-wrap:anywhere}h1{font-size:clamp(26px,4.4v
 #top p{margin-top:8px}
 @media(max-width:620px){#top .w{grid-template-columns:minmax(0,1fr);gap:4px;padding-block:14px}#scene{max-height:190px}#mark{font-size:68px}#ans{margin-top:8px}}
 </style>
-<nav id="site"><a href="/#tools">← ぽすとそに工房へ戻る</a><span>試作版 2027年1月2日</span></nav>
+<nav id="site"><a href="/#tools">← ぽすとそに工房へ戻る</a><span>試作5 2027年1月2日</span></nav>
 <header id="top"><div class="w">
   <div>
     <h1>ヘリ用<wbr>サーボチェッカー</h1>
     <div id="ans" aria-live="polite"><span id="mark"></span><span id="word"></span></div>
     <p id="why"></p>
+    <p><a href="#tail" style="color:inherit;font-weight:700">テールサーボ <span id="tj"></span> を見る</a></p>
   </div>
   <svg id="scene" viewBox="0 0 420 300" role="img" aria-label="選んだ技で動くヘリの図">
     <g fill="#fff" opacity=".22"><path d="M10 250q8-34 42-28 14-34 52-20 34-10 42 24 30 0 30 24z"/><path d="M276 76q6-22 28-18 12-22 38-10 26-6 30 16 20 0 22 12z"/></g>
@@ -92,7 +93,7 @@ summary{cursor:pointer;font-weight:700;padding-block:12px}
 .seg{display:flex;margin-block:10px}.seg button{flex:1;border-radius:0;margin-inline-start:-1px;padding:0 6px}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
 .sv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding-block:8px}.sv b{font-size:18px}.sv .bar{margin-top:2px;height:18px;border-radius:4px}
 dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;margin:14px 0 0}dt,dd{margin:0;padding-block:9px;border-top:1px solid var(--line)}dd{font-weight:900;font-size:18px;text-align:end}
-#copy{background:var(--red);border-color:var(--red);color:var(--onred);font-weight:700}
+#copy:disabled,#clr:disabled{opacity:.45;cursor:default}#copy{background:var(--red);border-color:var(--red);color:var(--onred);font-weight:700}
 </style>
 <div id="grid">
 <section>
@@ -111,6 +112,24 @@ dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;margin:14px 
   <div class="row"><button id="copy">結果をコピー</button></div>
 </section>
 </div>
+
+<style>
+#tail{border-top:3px solid var(--ink);padding-block:22px 30px;scroll-margin-top:8px}
+#tail .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 40px;margin-top:12px}
+@media(max-width:760px){#tail .two{grid-template-columns:minmax(0,1fr)}}
+.t3{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 12px;padding-block:12px;border-bottom:1px solid var(--line)}
+.t3 i{font-style:normal;font-size:42px;line-height:1.1;font-weight:900}.t3 b{display:block;font-size:18px;font-weight:900;line-height:1.4}.t3 p{font-size:15px}.t3 .bar{margin-block:6px}
+#tadv{margin-top:14px;padding:14px 16px;background:var(--soft);border-radius:8px}#tadv p{margin-top:4px}
+</style>
+<section id="tail">
+  <h2>テールサーボ</h2>
+  <p>回転数とメインブレードの長さは、上の入力をそのまま使います。</p>
+  <div class="two">
+    <div><div id="tmain"></div>
+      <details><summary>テールのくわしい設定（分かる人だけ）</summary><div id="tsub"></div><p class="note">空欄のままなら、うすい文字の値を使います。</p></details></div>
+    <div id="tres" aria-live="polite"></div>
+  </div>
+</section>
 </main>
 
 <style>
@@ -128,7 +147,8 @@ dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;margin:14px 
   <ul><li>Forza450とRS7 Ultraの飛行ログをもとにしました。RS7 Ultraは、連続チクタクが続けられた実績と合っています。ほかの機体では、まだ答え合わせをしていません。見本のRS7 Ultraの重さは、おおよその値です。</li>
   <li>サーボの力はログに残らないので、計算で出した値です。空気の力がかかる位置は仮の値で、市販の450〜700クラスのサーボの組み合わせで、無理のない結果になるよう決めました。</li>
   <li>リンクやダンパーの摩擦、ガタ、墜落の衝撃は入っていません。</li>
-  <li>120°スワッシュ専用です。テールのサーボは見ていません。</li>
+  <li>スワッシュの計算は、120°スワッシュ専用です。</li>
+  <li>テールは、遠心力で0度へ戻ろうとする力だけを計算しています。風の力や摩擦は入っていません。速さの基準（1秒に1000度）は、2機のログで見えた速い動きをもとに決めた仮の値です。グリップにおもりが付いた機体では、実際の負担はもっと軽くなります。</li>
   <li>サーボが○でも、バッテリーやモーターが先に苦しくなることがあります。特に±フルピッチは、電源の負担が一番大きい技です。別に確かめてください。</li></ul>
   <p>使ってみた感想や「体感と違う」という声が、判定を良くする一番の手がかりです。<a href="/contact.html" style="color:inherit;font-weight:700">お問い合わせ</a>から教えてください。</p><p class="note">© 2027 ぽすとそに工房</p>
 </section>
@@ -140,8 +160,10 @@ const $=i=>document.getElementById(i),rad=x=>x*Math.PI/180;
 /* 入力欄：id, 名前, 補足, 単位, 下限, 上限, 刻み */
 const MAIN=[['g','重さ','バッテリー込み','g',50,9000,1],['L','ブレードの長さ','1枚の呼び寸法','mm',120,820,1],['rpm','回転数','技をするモードで','rpm',800,6000,10],['p','最大ピッチ','上下の片側','度',4,18,.5],['tq','サーボのトルク','使う電圧とパルス幅での値','kgf·cm',.2,80,.1],['sp','サーボの速さ','60度動く時間','秒',.02,.4,.001]];
 const SUB=[['tv','縦チクタクの片道','端から端まで','秒',.15,3,.01,.55],['ts','横チクタクの片道','端から端まで','秒',.1,3,.01,.27],['tf','±フルピッチの片道','＋最大から−最大まで','秒',.1,3,.01,.3],['cy','チクタクのサイクリック','技で実際に使う角度（設定の上限ではなく）','度',3,15,.5,9],['n','ブレードの枚数','2〜4枚','枚',2,4,1,2],['c','ブレードの幅','','mm',8,90,.1],['m','ブレード1枚の重さ','','g',1,400,.1],['kc','上下のリンク比','翼1度でサーボが動く角度','度',.5,5,.01],['ke','前後のリンク比','翼1度でサーボが動く角度','度',.5,8,.01]];
-const ALL=[...MAIN,...SUB];
-const PRE={'Forza450（ぽすとそに機）':{g:915,L:325,rpm:3240,p:13,tq:3.7,sp:.055},'RS7 Ultra（ぽすとそに機）':{g:5400,L:700,rpm:2235,p:13,tq:27,sp:.07,c:60,m:195,kc:1.86,ke:3.72},'500クラスの例':{g:1900,L:470,rpm:2700,p:13,tq:9,sp:.07},'700クラスの例':{g:5100,L:700,rpm:2100,p:13,tq:23,sp:.08}};
+const TMAIN=[['qt','テールサーボのトルク','使う電圧とパルス幅での値','kgf·cm',.2,40,.1],['qs','テールサーボの速さ','60度動く時間','秒',.015,.4,.001],['qr','テールの回転比','メイン1回転でテールが回る数','倍',2,8,.01],['qc','テールブレードの幅','','mm',5,60,.1],['qm','テールブレード1枚の重さ','空欄なら大きさから推定','g',.2,40,.1]];
+const TSUB=[['qa','大きく切ったときの角度','ラダーを強く使う場面','度',10,50,1,30],['qk','テールのリンク比','翼1度でサーボが動く角度','度',.3,3,.01]];
+const TAIL=[...TMAIN,...TSUB],ALL=[...MAIN,...SUB],FLD=[...ALL,...TAIL];
+const PRE={'Forza450（ぽすとそに機）':{g:915,L:325,rpm:3240,p:13,tq:3.7,sp:.055,qt:5,qs:.05,qr:4.29,qc:15},'RS7 Ultra（ぽすとそに機）':{g:5400,L:700,rpm:2235,p:13,tq:27,sp:.07,c:60,m:195,kc:1.86,ke:3.72,qt:9.6,qs:.045,qr:5,qc:30,qm:6.6},'500クラスの例':{g:1900,L:470,rpm:2700,p:13,tq:9,sp:.07,qt:6,qs:.045},'700クラスの例':{g:5100,L:700,rpm:2100,p:13,tq:23,sp:.08,qt:8,qs:.04}};
 const LV=[{n:'優しめ',d:'ゆっくりのフリップ・ロール',s:'ゆっくりの技',f:.6,y:5/9,k:1},{n:'普通',d:'しっかり入れるフリップ・ロール',s:'しっかりフリップ',f:.8,y:7/9,k:1},{n:'厳しめ',d:'縦・横の連続チクタク',s:'チクタク',f:1,y:1,k:1.3},{n:'全力',d:'±フルピッチの上下の切り返し',s:'±フルピッチ',f:1,y:1/3,k:1.3}];
 const MV=['上下だけ','縦（前後）','横（左右）'],SN=['前後を受け持つ1個','左右の1個','左右のもう1個'];
 let lv=2,mv=1,mine={},last=null;
@@ -149,7 +171,9 @@ const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(
 const mid=L=>Math.min(1,Math.max(0,(L-325)/375));
 const auto=L=>({c:+(.0773*L+6.9).toFixed(1),m:+(22*Math.pow(L/325,2.77)).toFixed(1),
   // リンク比：Forza450(325mm)とRS7 Ultra(700mm)のログの間を直線でつなぐ
-  kc:+(1.53+.33*mid(L)).toFixed(2),ke:+(2.57+1.15*mid(L)).toFixed(2)});
+  kc:+(1.53+.33*mid(L)).toFixed(2),ke:+(2.57+1.15*mid(L)).toFixed(2),
+  // テール：Forza450 と RS7 Ultra の間をつなぐ
+  qr:+(4.29+.71*mid(L)).toFixed(2),qc:+(.04*L+2).toFixed(1),qm:+(1.2*Math.pow(L/325,2.22)).toFixed(1),qk:+(.83-.2*mid(L)).toFixed(2)});
 
 /* ---------- 計算 ---------- */
 // servo: サーボ3個の必要トルク(kgf·cm)。mv 0=上下 1=前後 2=左右
@@ -178,11 +202,18 @@ function calc(v){
   return{v,r,sv,ss,sf,G:lift(v),rec:Math.max(...r.map(x=>x.need))/.7};
 }
 
+// テール：翼の形の断面（.054）で、遠心力が0度へ戻す力。2枚分
+function tail(v,t){
+  const o=v.rpm*t.qr*2*Math.PI/60,c=t.qc/1000,K=.054*t.qm/1000*c*c*o*o;
+  const f=a=>2*K*Math.sin(rad(a))*Math.cos(rad(a))/t.qk/.0980665;
+  return{need:f(t.qa),u:f(t.qa)/t.qt,end:f(45)/t.qt,s:1000*t.qk/(60/t.qs),rpm:v.rpm*t.qr};
+}
+
 /* ---------- 入力 ---------- */
 const field=([id,n,s,u,a,b,st])=>`<div class="f"><div><label for="${id}">${n}</label>${s?`<small>${s}</small>`:''}</div><div class="in"><input id="${id}" type="number" inputmode="decimal" min="${a}" max="${b}" step="any"><span>${u}</span></div><div class="er" id="e_${id}" hidden></div></div>`;
-$('main').innerHTML=MAIN.map(field).join('');$('sub').innerHTML=SUB.map(field).join('');
-const raw=()=>Object.fromEntries(ALL.map(f=>[f[0],$(f[0]).value]));
-function put(o){for(const f of ALL)$(f[0]).value=o[f[0]]??''}
+$('main').innerHTML=MAIN.map(field).join('');$('sub').innerHTML=SUB.map(field).join('');$('tmain').innerHTML=TMAIN.map(field).join('');$('tsub').innerHTML=TSUB.map(field).join('');
+const raw=()=>Object.fromEntries(FLD.map(f=>[f[0],$(f[0]).value]));
+function put(o){for(const f of FLD)$(f[0]).value=o[f[0]]??''}
 function read(){
   const v={};let ok=true;
   for(const f of ALL){
@@ -190,22 +221,46 @@ function read(){
     const opt=SUB.includes(f),empty=e.value.trim()===''&&!e.validity.badInput;
     if(opt&&empty)x=f[7]??auto(v.L||325)[id];
     const bad=!(x>=a&&x<=b)||(id=='n'&&x%1!==0)||(opt&&empty?false:e.validity.badInput);
-    const show=bad&&!(opt&&empty);
+    const show=bad&&!empty;if(empty&&!opt)ok=false;
     e.setAttribute('aria-invalid',show);er.hidden=!show;er.textContent=show?`${a}〜${b}の${id=='n'?'整数':'数字'}を入れてください`:'';
     if(show)ok=false;v[id]=x;
   }
-  for(const f of SUB)$(f[0]).placeholder=f[7]??auto(v.L||325)[f[0]];
+  for(const f of SUB)$(f[0]).placeholder=f[7]??(v.L>0?auto(v.L)[f[0]]:'');
   const ch=SUB.filter(f=>$(f[0]).value.trim()!=='').map(f=>f[1]);$('chg').textContent=ch.length?'くわしい設定で変えているところ：'+ch.join('、'):'';$('clr').disabled=!ch.length;
   return ok?v:null;
 }
 
+// テールの欄。未入力ならnull、数字がおかしければfalse（スワッシュの判定は止めない）
+function readT(L){
+  const v={};let ok=true,miss=false;
+  for(const[id,,,,a,b,,d]of TAIL){
+    const e=$(id),er=$('e_'+id),au=d??auto(L||325)[id],empty=e.value.trim()===''&&!e.validity.badInput;
+    e.placeholder=d??(L>0?au??'':'');
+    const x=empty?au:+e.value,bad=!empty&&(e.validity.badInput||!(x>=a&&x<=b));
+    e.setAttribute('aria-invalid',bad);er.hidden=!bad;er.textContent=bad?`${a}〜${b}の数字を入れてください`:'';
+    if(bad)ok=false;if(x===undefined)miss=true;v[id]=x;
+  }
+  return ok?(miss?null:v):false;
+}
+
 /* ---------- 表示 ---------- */
+let lastT=null;
+function drawT(v){
+  const t=readT(v?v.L:+$('L').value),R=$('tres');lastT=null;$('tj').textContent='';
+  if(!v||!t){R.innerHTML=`<p>${!v?'機体の数字がそろうと、判定が出ます。':t===false?'赤い枠のところを直すと、判定が出ます。':'テールサーボのトルクと速さを入れると、判定が出ます。'}</p>`;return}
+  const r=tail(v,t),a=J(r.u),b=JS(r.s),w=worse(a,b);lastT={t,r,a,b};$('tj').textContent=w;
+  const row=(j,h,p,u)=>`<div class="t3"><i data-j="${j}">${j}</i><div><b>${h}</b><div class="bar"><u data-j="${j}" style="width:${Math.min(100,u*100)}%"></u></div><p>${p}</p></div></div>`;
+  const ng=x=>x=='△'||x=='✕';
+  R.innerHTML=row(a,`力　約${pc(r.u)}`,`テールは約${Math.round(r.rpm/100)*100}rpm。${t.qa}度まで切ると、約${r.need.toFixed(r.need<10?2:1)} kgf·cmで押し返されます。いちばん重い45度付近では約${pc(r.end)}です。`,r.u)
+   +row(b,`速さ　約${pc(r.s)}`,'ジャイロの素早い当て舵（1秒に1000度の速さ）に追いつけるか。',r.s)
+   +`<div id="tadv"><b>${ng(a)||ng(b)?'サーボの見直しを':'それでもテールが流れるなら'}</b><p>${ng(a)&&ng(b)?'力も速さも余裕がありません。':ng(a)?'力に余裕がありません。トルクの大きいサーボか、回転数を下げると楽になります。':ng(b)?'速さに余裕がありません。もっと速いテールサーボが合いそうです。':'サーボのせいではないかもしれません。回転数の落ち込み、ラダーの角度の上限、リンクのガタ、ベルトの張り、ジャイロの設定を先に見てください。'}</p></div>`;
+}
 const pc=u=>Math.round(u*100)+'％',WORD={'◎':'に余裕で使えます','○':'に安心して使えます','△':'は、動きが鈍りやすいです','✕':'には、サーボが足りません'};
 function draw(){
-  const v=read(),o=v&&calc(v);last=o;
+  const v=read(),o=v&&calc(v);last=o;$('copy').disabled=!o;drawT(v);
   $('lv').innerHTML=LV.map((l,i)=>{const r=o&&o.r[i];return`<button data-i="${i}" aria-pressed="${i==lv}"><i data-j="${r?r.j:''}">${r?r.j:'−'}</i><b>${l.n}</b><span>${['ゆっくり技','フリップ・ロール','チクタク','±フルピッチ'][i]}<br>${r?'力 約'+pc(r.u)+(r.s?'<br>速さ 約'+pc(r.s):''):'入力待ち'}</span><div class="bar"><u data-j="${r?J(r.u):''}" style="width:${r?Math.min(100,r.u*100):0}%"></u></div></button>`}).join('');
   $('mv').innerHTML=MV.map((m,i)=>`<button data-i="${i}" aria-pressed="${i==mv}">${m}</button>`).join('');
-  if(!o){$('mark').textContent='−';$('word').textContent='数字を確かめてください';$('why').textContent='赤い枠のところを直すと、判定が出ます。';$('bars').innerHTML=$('facts').innerHTML='';return}
+  if(!o){$('mark').textContent='−';const ng=ALL.some(f=>$(f[0]).getAttribute('aria-invalid')=='true');$('word').innerHTML=ng?'数字を<wbr>確かめてください':'機体の数字を<wbr>入れてください';$('why').textContent=ng?'赤い枠のところを直すと、判定が出ます。':'下の欄に数字を入れるか、見本を選ぶと、判定が出ます。';$('bars').innerHTML=$('facts').innerHTML='';return}
   const r=o.r[lv],l=LV[lv];
   $('mark').textContent=r.j;$('word').innerHTML=l.s+WORD[r.j].replace(/^(に|は、|には、)/,'$1<wbr>');
   $('why').textContent=r.slow?`力は約${pc(r.u)}ですが、先に苦しくなるのは速さです（約${pc(r.s)}）。`:`${l.d}。一番きついサーボで、力の約${pc(r.u)}${r.s?`、速さの約${pc(r.s)}`:''}を使います。`;
@@ -218,20 +273,20 @@ const keep=()=>store('hsc_now',{x:raw(),lv,mv,sel:$('pre').value});
 function list(sel){
   const p=$('pre');p.textContent='';
   const add=(g,ks,t)=>{if(!ks.length)return;const o=document.createElement('optgroup');o.label=g;for(const k of ks){const e=document.createElement('option');e.value=t+k;e.textContent=k;o.append(e)}p.append(o)};
+  const e=document.createElement('option');e.value='';e.textContent='自分で入力（空欄から）';p.append(e);
   add('保存した機体',Object.keys(mine),'m:');add('見本',Object.keys(PRE),'p:');
-  const e=document.createElement('option');e.value='';e.textContent='自分で入力';p.append(e);
   p.value=sel??'';if(p.selectedIndex<0)p.value='';$('del').hidden=!p.value.startsWith('m:');
 }
-$('grid').addEventListener('input',e=>{if(ALL.some(f=>f[0]==e.target.id)){if($('pre').value.startsWith('p:')){$('pre').value='';}draw();keep()}});
+document.querySelector('main').addEventListener('input',e=>{if(FLD.some(f=>f[0]==e.target.id)){if($('pre').value.startsWith('p:')){$('pre').value='';}draw();keep()}});
 $('clr').onclick=()=>{for(const f of SUB)$(f[0]).value='';if($('pre').value.startsWith('p:')){$('pre').value=''}draw();keep()};
-$('pre').onchange=()=>{const k=$('pre').value,n=k.slice(2);if(k)put(k[0]=='m'?mine[n]:PRE[n]);$('name').value=k[0]=='m'?n:'';$('del').hidden=k[0]!='m';draw();keep()};
+$('pre').onchange=()=>{const k=$('pre').value,n=k.slice(2);put(k?k[0]=='m'?mine[n]:PRE[n]:{});$('name').value=k[0]=='m'?n:'';$('del').hidden=k[0]!='m';draw();keep()};
 $('lv').onclick=e=>{const b=e.target.closest('button');if(b){lv=+b.dataset.i;draw();keep();$('lv').children[lv].focus()}};
 $('mv').onclick=e=>{const b=e.target.closest('button');if(b){mv=+b.dataset.i;draw();keep();$('mv').children[mv].focus()}};
 const say=t=>$('msg').textContent=t;
-$('save').onclick=()=>{const n=$('name').value.trim();if(!n){say('機体の名前を入れてください。');$('name').focus();return}if(!last){say('赤い枠のところを直してから保存してください。');return}
+$('save').onclick=()=>{const n=$('name').value.trim();if(!n){say('機体の名前を入れてください。');$('name').focus();return}if(!last){say('機体の数字を全部入れてから保存してください。');return}
   const had=Object.hasOwn(mine,n);mine={...mine,[n]:raw()};if(store('hsc_mine',mine)){list('m:'+n);say(`「${n}」を${had?'上書き':'保存'}しました。`)}else say('このブラウザでは保存できませんでした。');keep()};
 $('del').onclick=()=>{const n=$('pre').value.slice(2);delete mine[n];store('hsc_mine',mine);list('');$('name').value='';say(`「${n}」を削除しました。入力はそのまま残っています。`);keep()};
-$('copy').onclick=async()=>{if(!last)return;const{v,r,rec}=last,t=`ヘリ用サーボチェッカー（目安）\n${$('name').value.trim()?'機体：'+$('name').value.trim()+'\n':''}重さ${v.g}g／ブレード${v.L}mm／${v.rpm}rpm／最大ピッチ${v.p}度\nサーボ：${v.tq}kgf·cm、${v.sp}秒/60度\n${LV.map((l,i)=>`${l.n}：${r[i].j} 力 約${pc(r[i].u)}${r[i].s?'／速さ 約'+pc(r[i].s):''}`).join('\n')}\n4つとも○の目安：約${rec.toFixed(1)}kgf·cm以上\nぽすとそに工房`;
+$('copy').onclick=async()=>{if(!last)return;const{v,r,rec}=last,t=`ヘリ用サーボチェッカー（目安）\n${$('name').value.trim()?'機体：'+$('name').value.trim()+'\n':''}重さ${v.g}g／ブレード${v.L}mm／${v.rpm}rpm／最大ピッチ${v.p}度\nサーボ：${v.tq}kgf·cm、${v.sp}秒/60度\n${LV.map((l,i)=>`${l.n}：${r[i].j} 力 約${pc(r[i].u)}${r[i].s?'／速さ 約'+pc(r[i].s):''}`).join('\n')}\n4つとも○の目安：約${rec.toFixed(1)}kgf·cm以上${lastT?`\nテールサーボ：${lastT.t.qt}kgf·cm、${lastT.t.qs}秒/60度　力 ${lastT.a} 約${pc(lastT.r.u)}／速さ ${lastT.b} 約${pc(lastT.r.s)}`:''}\nぽすとそに工房`;
   try{await navigator.clipboard.writeText(t);$('copy').textContent='コピーしました'}catch{$('copy').textContent='コピーできませんでした'}setTimeout(()=>$('copy').textContent='結果をコピー',1800)};
 
 /* ---------- 動く図 ---------- */
@@ -254,8 +309,10 @@ still.addEventListener('change',()=>still.matches||requestAnimationFrame(tick));
 /* ---------- はじめ ---------- */
 const m0=store('hsc_mine');if(m0&&typeof m0=='object')mine=m0;
 const s0=store('hsc_now');
-put(s0?.x||Object.values(PRE)[0]);if(s0){lv=[0,1,2,3].includes(s0.lv)?s0.lv:2;mv=[0,1,2].includes(s0.mv)?s0.mv:1}
-list(s0?s0.sel:'p:'+Object.keys(PRE)[0]);if($('pre').value[0]=='m')$('name').value=$('pre').value.slice(2);
+// 見本を見ていただけなら、次は空欄から始める
+const own=s0?.x&&!s0.sel?.startsWith('p:')?s0:null;
+put(own?own.x:{});if(own){lv=[0,1,2,3].includes(own.lv)?own.lv:2;mv=[0,1,2].includes(own.mv)?own.mv:1}
+list(own?own.sel:'');if($('pre').value[0]=='m')$('name').value=$('pre').value.slice(2);
 draw();pose(45,1,0);if(!still.matches)requestAnimationFrame(tick);
 }
 </script>
